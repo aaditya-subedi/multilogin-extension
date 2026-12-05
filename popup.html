@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niural MultiLogin</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo" aria-label="Niural">N</div>
+      <h1 class="header-title">MultiLogin</h1>
+    </div>
+    <div id="domain-badge" class="domain-badge" title="Active domain"></div>
+  </header>
+
+  <!-- ===== Message banner ===== -->
+  <div id="message" class="message hidden" role="alert" aria-live="polite"></div>
+
+  <!-- ===== Main content ===== -->
+  <main class="main">
+
+    <!-- Saved accounts section -->
+    <section id="accounts-section" class="accounts-section">
+      <div class="section-header">
+        <span class="section-title">Saved Accounts</span>
+      </div>
+
+      <!-- Account cards -->
+      <div id="accounts-list" class="accounts-list"></div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            <path d="M15 5l2 2-2 2M17 7h-4"/>
+          </svg>
+        </div>
+        <p class="empty-title">No saved accounts</p>
+        <p class="empty-sub">Click <strong>+ Save Current Session</strong> below<br>to save your current login for this site.</p>
+      </div>
+    </section>
+
+    <!-- Add account form (hidden by default) -->
+    <div id="add-form" class="add-form hidden" role="form" aria-label="Save new account">
+      <div class="form-group">
+        <label class="form-label" for="account-name">Account Name <span class="required" aria-hidden="true">*</span></label>
+        <input
+          id="account-name"
+          class="form-input"
+          type="text"
+          placeholder="e.g. Work Account"
+          required
+          autocomplete="off"
+          maxlength="60"
+        />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="account-email">Email / Note <span class="optional">(optional)</span></label>
+        <input
+          id="account-email"
+          class="form-input"
+          type="text"
+          placeholder="e.g. alice@example.com"
+          autocomplete="off"
+          maxlength="100"
+        />
+      </div>
+      <div class="form-actions">
+        <button id="btn-cancel" class="btn btn-ghost" type="button">Cancel</button>
+        <button id="btn-save" class="btn btn-primary" type="button">Save Session</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <button id="btn-add" class="btn btn-add" type="button">
+      <span class="btn-add-icon" aria-hidden="true">＋</span>
+      Save Current Session
+    </button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
